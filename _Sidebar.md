@@ -43,5 +43,5 @@
 ---
 
 [Repository](https://github.com/q1ngyang/rustdesk-server-starry) ·
-[Container guide](https://github.com/q1ngyang/rustdesk-server-starry/blob/main/docs/container/CONTAINER.md) ·
+[Container guide](https://github.com/q1ngyang/rustdesk-server-starry/blob/622e78431ed954ea1cc83174cd7132748861999d/docs/container/CONTAINER.md) ·
 [Release notes](https://github.com/q1ngyang/rustdesk-server-starry/releases)

@@ -25,7 +25,7 @@ RustDesk 服务器，请先按[单机完整教程](https://github.com/q1ngyang/r
 公网
   ├─ 21115/TCP ───────────────> HBBS NAT 类型测试
   ├─ 21116/TCP+UDP ───────────> Starry HBBS
-  ├─ 21117/TCP ───────────────> 镜像内未经修改的 HBBR
+  ├─ 21117/TCP ───────────────> 镜像内 HBBR（上游中继数据路径）
   └─ 443/TCP ──> Nginx
                    ├─ /ws/id ─────> 127.0.0.1:21118（HBBS）
                    └─ /ws/relay ──> 127.0.0.1:21119（HBBR）
@@ -64,7 +64,7 @@ HBBS 与 HBBR 都把同一个主机持久化目录挂载到 `/root`。升级前�
 | `RUSTDESK_LOG_LEVEL` | 建议保持 `info`，只在排查期间临时使用 `debug` |
 
 完整单机部署建议从
-[`config/config.single-host.yaml`](https://github.com/q1ngyang/rustdesk-server-starry/blob/main/config/config.single-host.yaml)
+[`config/config.single-host.yaml`](https://github.com/q1ngyang/rustdesk-server-starry/blob/622e78431ed954ea1cc83174cd7132748861999d/config/config.single-host.yaml)
 开始。替换示例域名，并保留以下初始设置：
 
 - `secure_tcp.mode: auto`；

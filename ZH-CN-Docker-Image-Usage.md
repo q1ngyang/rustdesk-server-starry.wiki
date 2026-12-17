@@ -3,7 +3,7 @@
 [English](https://github.com/q1ngyang/rustdesk-server-starry/wiki/Docker-Image-Usage) | **简体中文**
 
 权威容器手册随源码和 Release 产物发布为
-[`CONTAINER.zh-CN.md`](https://github.com/q1ngyang/rustdesk-server-starry/blob/main/docs/container/CONTAINER.zh-CN.md)。
+[`CONTAINER.zh-CN.md`](https://github.com/q1ngyang/rustdesk-server-starry/blob/622e78431ed954ea1cc83174cd7132748861999d/docs/container/CONTAINER.zh-CN.md)。
 本页提供面向包页面的索引。
 
 ## 镜像标识
@@ -16,10 +16,10 @@ ghcr.io/q1ngyang/rustdesk-server-starry
 
 - `linux/amd64`
 
-ARM 目前仅作为尽力的源码兼容目标；patch-v1.2.0 不承诺或发布 `linux/arm64` 镜像。
+ARM 目前仅作为尽力的源码兼容目标；patch-v1.4.0 不承诺或发布 `linux/arm64` 镜像。
 
-镜像包含修改后的 `hbbs`、未经修改的上游 `hbbr` 和 `rustdesk-utils`。Starry 功能只
-存在于 HBBS。项目部署示例让两个服务使用同一个固定版本的 Starry 镜像，避免 HBBS 与
+镜像包含修改后的 `hbbs`、保留上游转发并增加公开探测与认证遥测的 `hbbr`，以及未修改的
+`rustdesk-utils`。项目部署示例让两个服务使用同一个固定版本的 Starry 镜像，避免 HBBS 与
 HBBR 因分别更新而出现版本不一致。
 
 镜像不内置 API 服务或 MMDB 数据。
@@ -27,10 +27,10 @@ HBBR 因分别更新而出现版本不一致。
 ## 标签与镜像摘要
 
 ```sh
-docker pull ghcr.io/q1ngyang/rustdesk-server-starry:1.1.16-patch-v1.2.0
+docker pull ghcr.io/q1ngyang/rustdesk-server-starry:1.1.16-patch-v1.4.0
 
 docker buildx imagetools inspect \
-  ghcr.io/q1ngyang/rustdesk-server-starry:1.1.16-patch-v1.2.0
+  ghcr.io/q1ngyang/rustdesk-server-starry:1.1.16-patch-v1.4.0
 ```
 
 使用版本标签实施可控升级；使用镜像摘要完全锁定产物。`latest` 会随新版本移动。
@@ -60,10 +60,10 @@ docker run --rm IMAGE rustdesk-utils --help
 
 ## 从这里开始
 
-- [容器手册](https://github.com/q1ngyang/rustdesk-server-starry/blob/main/docs/container/CONTAINER.zh-CN.md)
+- [容器手册](https://github.com/q1ngyang/rustdesk-server-starry/blob/622e78431ed954ea1cc83174cd7132748861999d/docs/container/CONTAINER.zh-CN.md)
 - [零基础单机部署教程](https://github.com/q1ngyang/rustdesk-server-starry/wiki/ZH-CN-Getting-Started)
-- [单机 Compose](https://github.com/q1ngyang/rustdesk-server-starry/blob/main/examples/compose.yaml)
-- [Compose ENV](https://github.com/q1ngyang/rustdesk-server-starry/blob/main/examples/.env.example)
+- [单机 Compose](https://github.com/q1ngyang/rustdesk-server-starry/blob/622e78431ed954ea1cc83174cd7132748861999d/examples/compose.yaml)
+- [Compose ENV](https://github.com/q1ngyang/rustdesk-server-starry/blob/622e78431ed954ea1cc83174cd7132748861999d/examples/.env.example)
 - [Docker 部署](https://github.com/q1ngyang/rustdesk-server-starry/wiki/ZH-CN-Docker-Deployment)
 - [账户与 API 服务接入](https://github.com/q1ngyang/rustdesk-server-starry/wiki/ZH-CN-API-Integration)
 - [版本升级与回滚](https://github.com/q1ngyang/rustdesk-server-starry/wiki/ZH-CN-Upgrade-and-Rollback)

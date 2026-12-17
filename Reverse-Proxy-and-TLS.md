@@ -19,12 +19,12 @@ HBBS allocates.
 
 ## Reference configurations
 
-- Complete single-host bootstrap: [`single-host.bootstrap.conf`](https://github.com/q1ngyang/rustdesk-server-starry/blob/main/examples/nginx/single-host.bootstrap.conf)
-- Complete single-host HBBS + HBBR WSS: [`single-host.example.conf`](https://github.com/q1ngyang/rustdesk-server-starry/blob/main/examples/nginx/single-host.example.conf)
-- Complete centre WSS server: [`center.example.conf`](https://github.com/q1ngyang/rustdesk-server-starry/blob/main/examples/nginx/center.example.conf)
-- Complete Relay WSS server: [`relay.example.conf`](https://github.com/q1ngyang/rustdesk-server-starry/blob/main/examples/nginx/relay.example.conf)
-- Complete optional API server: [`api.example.conf`](https://github.com/q1ngyang/rustdesk-server-starry/blob/main/examples/nginx/api.example.conf)
-- Location-only fragments: [`examples/nginx/`](https://github.com/q1ngyang/rustdesk-server-starry/tree/main/examples/nginx)
+- Complete single-host bootstrap: [`single-host.bootstrap.conf`](https://github.com/q1ngyang/rustdesk-server-starry/blob/622e78431ed954ea1cc83174cd7132748861999d/examples/nginx/single-host.bootstrap.conf)
+- Complete single-host HBBS + HBBR WSS: [`single-host.example.conf`](https://github.com/q1ngyang/rustdesk-server-starry/blob/622e78431ed954ea1cc83174cd7132748861999d/examples/nginx/single-host.example.conf)
+- Complete centre WSS server: [`center.example.conf`](https://github.com/q1ngyang/rustdesk-server-starry/blob/622e78431ed954ea1cc83174cd7132748861999d/examples/nginx/center.example.conf)
+- Complete Relay WSS server: [`relay.example.conf`](https://github.com/q1ngyang/rustdesk-server-starry/blob/622e78431ed954ea1cc83174cd7132748861999d/examples/nginx/relay.example.conf)
+- Complete optional API server: [`api.example.conf`](https://github.com/q1ngyang/rustdesk-server-starry/blob/622e78431ed954ea1cc83174cd7132748861999d/examples/nginx/api.example.conf)
+- Location-only fragments: [`examples/nginx/`](https://github.com/q1ngyang/rustdesk-server-starry/tree/622e78431ed954ea1cc83174cd7132748861999d/examples/nginx)
 
 Replace every example name and certificate path. Do not copy an existing site
 configuration without first checking for duplicate `location` blocks.
@@ -81,6 +81,33 @@ location = /ws/relay {
 `relay_health.endpoints[].url` must use that hostname and exact path. An HTTPS
 homepage, ICMP ping, or a certificate ignored by a browser warning is not an
 acceptable health endpoint.
+
+## Internal Relay `/ws/telemetry`
+
+Relay Quality uses a separate exact path. Keep it off the general public
+allow-list, permit only HBBS source networks, disable caching, and preserve the
+Starry authentication headers. For example:
+
+```nginx
+location = /ws/telemetry {
+    allow 10.20.0.0/16;
+    deny all;
+    proxy_pass http://127.0.0.1:21119;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header Host $host;
+    proxy_buffering off;
+    proxy_read_timeout 15s;
+    proxy_send_timeout 15s;
+}
+```
+
+Use a dedicated internal hostname and mTLS where possible. HBBR still requires
+the secret-file HMAC, so an accidentally reachable endpoint does not disclose
+load to an unauthenticated WSS client. Never put the secret in a query string,
+header literal, Nginx configuration, or access log. See
+[Relay Telemetry Security and Operations](https://github.com/q1ngyang/rustdesk-server-starry/wiki/Relay-Telemetry-Operations).
 
 ## Certificates
 

@@ -18,9 +18,9 @@ storage, networking, configuration, and change procedure.
 | Control Agent | `examples/control-agent/compose.yaml`, `examples/control-agent/.env.example` | HBBS, HBBR, and the optional private management sidecar |
 
 Every supplied HBBR service uses the **same pinned Starry image tag** as HBBS.
-The HBBR binary is unmodified upstream code built from the release's pinned
-RustDesk Server revision. Do not substitute a separately updated official
-image in these examples.
+Its byte-forwarding path comes from the pinned RustDesk Server revision;
+Starry adds bounded quality probes and load/version telemetry. Do not substitute a
+separately updated official image in these examples.
 
 ## Single-host service layout
 
@@ -28,7 +28,7 @@ image in these examples.
 Internet
   ├─ 21115/TCP ───────────────> HBBS NAT test
   ├─ 21116/TCP+UDP ───────────> Starry HBBS
-  ├─ 21117/TCP ───────────────> bundled, unmodified HBBR
+  ├─ 21117/TCP ───────────────> bundled HBBR (upstream relay data path)
   └─ 443/TCP ──> Nginx
                    ├─ /ws/id ─────> 127.0.0.1:21118 (HBBS)
                    └─ /ws/relay ──> 127.0.0.1:21119 (HBBR)
@@ -70,7 +70,7 @@ In `.env`:
 | `RUSTDESK_LOG_LEVEL` | Keep `info`; use `debug` only temporarily |
 
 For a complete single host, begin with
-[`config/config.single-host.yaml`](https://github.com/q1ngyang/rustdesk-server-starry/blob/main/config/config.single-host.yaml).
+[`config/config.single-host.yaml`](https://github.com/q1ngyang/rustdesk-server-starry/blob/622e78431ed954ea1cc83174cd7132748861999d/config/config.single-host.yaml).
 Replace the example hostname and keep these commissioning defaults:
 
 - `secure_tcp.mode: auto`;

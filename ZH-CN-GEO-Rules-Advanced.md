@@ -161,7 +161,7 @@ patch v1.1.0 会先按传输要求过滤 Relay，再执行 Geo 排序：
 7. 模拟第一优先 Relay 的故障和恢复；
 8. 将日志、结果与精确配置版本一并保存。
 
-[`config.geo-advanced.yaml`](https://github.com/q1ngyang/rustdesk-server-starry/blob/main/config/config.geo-advanced.yaml)
+[`config.geo-advanced.yaml`](https://github.com/q1ngyang/rustdesk-server-starry/blob/622e78431ed954ea1cc83174cd7132748861999d/config/config.geo-advanced.yaml)
 是完整起点；必须替换每个主机、数据 URL 和策略值。
 
 ## 反模式

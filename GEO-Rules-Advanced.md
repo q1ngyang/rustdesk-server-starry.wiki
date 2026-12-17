@@ -175,7 +175,7 @@ For a non-trivial rule update:
 7. simulate first-Relay failure and recovery; and
 8. keep logs and the exact configuration version with the result.
 
-[`config.geo-advanced.yaml`](https://github.com/q1ngyang/rustdesk-server-starry/blob/main/config/config.geo-advanced.yaml)
+[`config.geo-advanced.yaml`](https://github.com/q1ngyang/rustdesk-server-starry/blob/622e78431ed954ea1cc83174cd7132748861999d/config/config.geo-advanced.yaml)
 is a complete starting example. Replace every host, data URL, and policy value.
 
 ## Anti-patterns

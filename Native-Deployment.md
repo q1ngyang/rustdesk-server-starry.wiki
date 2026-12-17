@@ -13,11 +13,12 @@ path for most Linux operators.
 | Debian/Ubuntu | `amd64` | Separate HBBS, HBBR, utilities, and Control Agent DEB packages. |
 | Linux | `amd64` | Static `hbbs`, `hbbr`, `rustdesk-utils`, and Control Agent binaries plus a tar archive. |
 
-ARM and Windows remain non-blocking compatibility targets. patch-v1.2.0 does
+ARM and Windows remain non-blocking compatibility targets. patch-v1.4.0 does
 not promise ARM or Windows release artifacts.
 
-The Starry release HBBR is an unmodified binary built from the same pinned
-official source as HBBS. Starry features remain confined to HBBS.
+The Starry release HBBR is built from the same pinned official source as HBBS.
+Its byte-forwarding path remains upstream; Starry adds bounded active probes
+and load/version telemetry used by Akari and Relay inventory.
 
 Download only from the repository Release page and verify files against the
 attached `SHA256SUMS` before installation.
@@ -97,8 +98,8 @@ sudo install -o rustdesk-starry -g rustdesk-starry -m 0640 /dev/null \
 Use the repository systemd units as references, but update `ExecStart` if the
 binaries are installed under `/usr/local/bin`:
 
-- [`HBBS unit`](https://github.com/q1ngyang/rustdesk-server-starry/blob/main/packaging/systemd/rustdesk-server-starry-hbbs.service)
-- [`HBBR unit`](https://github.com/q1ngyang/rustdesk-server-starry/blob/main/packaging/systemd/rustdesk-server-starry-hbbr.service)
+- [`HBBS unit`](https://github.com/q1ngyang/rustdesk-server-starry/blob/622e78431ed954ea1cc83174cd7132748861999d/packaging/systemd/rustdesk-server-starry-hbbs.service)
+- [`HBBR unit`](https://github.com/q1ngyang/rustdesk-server-starry/blob/622e78431ed954ea1cc83174cd7132748861999d/packaging/systemd/rustdesk-server-starry-hbbr.service)
 
 After installing units:
 
@@ -114,7 +115,7 @@ operation.
 
 ## Windows binaries
 
-This section is retained for source-build compatibility only. The v1.2.0
+This section is retained for source-build compatibility only. The v1.4.0
 candidate does not include or support a Windows release artifact.
 
 Locally built Windows files can be run interactively for initial inspection:
@@ -144,8 +145,8 @@ For a persistent Windows service, use a service wrapper that supports console
 applications, such as NSSM, and review its source and installation separately.
 The repository provides auditable examples:
 
-- [`Install-StarryServices.ps1`](https://github.com/q1ngyang/rustdesk-server-starry/blob/main/examples/windows/Install-StarryServices.ps1)
-- [`Remove-StarryServices.ps1`](https://github.com/q1ngyang/rustdesk-server-starry/blob/main/examples/windows/Remove-StarryServices.ps1)
+- [`Install-StarryServices.ps1`](https://github.com/q1ngyang/rustdesk-server-starry/blob/622e78431ed954ea1cc83174cd7132748861999d/examples/windows/Install-StarryServices.ps1)
+- [`Remove-StarryServices.ps1`](https://github.com/q1ngyang/rustdesk-server-starry/blob/622e78431ed954ea1cc83174cd7132748861999d/examples/windows/Remove-StarryServices.ps1)
 
 Run the installer script only from an elevated PowerShell after checking the
 binary paths, data path, service accounts, ACLs, and firewall. The removal
@@ -160,7 +161,7 @@ through a remote proxy.
 The backend ports and paths do not change by installation method:
 
 - HBBS `/ws/id` backend: `21118/TCP`
-- unmodified bundled HBBR `/ws/relay` backend: `21119/TCP`
+- bundled HBBR `/ws/relay` backend with compatible probe/load metadata: `21119/TCP`
 - optional community API: its independently configured HTTP port
 
 Use [Reverse Proxy and TLS](https://github.com/q1ngyang/rustdesk-server-starry/wiki/Reverse-Proxy-and-TLS)

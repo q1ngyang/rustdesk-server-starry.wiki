@@ -12,9 +12,10 @@ Docker Compose。
 | Debian/Ubuntu | `amd64` | HBBS、HBBR、工具和 Control Agent 独立 DEB。 |
 | Linux | `amd64` | 静态 `hbbs`、`hbbr`、`rustdesk-utils`、Control Agent 和 tar 包。 |
 
-ARM 与 Windows 仅作为非阻断兼容目标；patch-v1.2.0 不承诺对应发布制品。
+ARM 与 Windows 仅作为非阻断兼容目标；patch-v1.4.0 不承诺对应发布制品。
 
-Starry Release 中的 HBBR 是从相同锁定官方源码构建的未修改二进制；Starry 功能仍只在 HBBS。
+Starry Release 中的 HBBR 从相同锁定官方源码构建；其字节转发路径保持上游实现，Starry
+增加供 Akari 和 Relay 清单使用的有界主动探测与 load/版本遥测。
 
 只从仓库 Release 页面下载，并在安装前使用附件 `SHA256SUMS` 校验。
 
@@ -89,8 +90,8 @@ sudo install -o rustdesk-starry -g rustdesk-starry -m 0640 /dev/null \
 
 使用仓库 systemd 单元作为参考；若二进制位于 `/usr/local/bin`，应修改 `ExecStart`：
 
-- [`HBBS unit`](https://github.com/q1ngyang/rustdesk-server-starry/blob/main/packaging/systemd/rustdesk-server-starry-hbbs.service)
-- [`HBBR unit`](https://github.com/q1ngyang/rustdesk-server-starry/blob/main/packaging/systemd/rustdesk-server-starry-hbbr.service)
+- [`HBBS unit`](https://github.com/q1ngyang/rustdesk-server-starry/blob/622e78431ed954ea1cc83174cd7132748861999d/packaging/systemd/rustdesk-server-starry-hbbs.service)
+- [`HBBR unit`](https://github.com/q1ngyang/rustdesk-server-starry/blob/622e78431ed954ea1cc83174cd7132748861999d/packaging/systemd/rustdesk-server-starry-hbbr.service)
 
 安装单元后：
 
@@ -104,7 +105,7 @@ sudo systemctl enable --now rustdesk-server-starry-hbbr
 
 ## Windows 二进制
 
-本节仅保留源码构建兼容说明；v1.2.0 候选不包含或正式支持 Windows 发布制品。
+本节仅保留源码构建兼容说明；v1.4.0 候选不包含或正式支持 Windows 发布制品。
 
 本地自行构建的 Windows 文件可用于交互检查：
 
@@ -131,8 +132,8 @@ try {
 持久服务应使用支持控制台程序的服务包装器，例如 NSSM，并独立审查其来源和安装。
 仓库提供可审计示例：
 
-- [`Install-StarryServices.ps1`](https://github.com/q1ngyang/rustdesk-server-starry/blob/main/examples/windows/Install-StarryServices.ps1)
-- [`Remove-StarryServices.ps1`](https://github.com/q1ngyang/rustdesk-server-starry/blob/main/examples/windows/Remove-StarryServices.ps1)
+- [`Install-StarryServices.ps1`](https://github.com/q1ngyang/rustdesk-server-starry/blob/622e78431ed954ea1cc83174cd7132748861999d/examples/windows/Install-StarryServices.ps1)
+- [`Remove-StarryServices.ps1`](https://github.com/q1ngyang/rustdesk-server-starry/blob/622e78431ed954ea1cc83174cd7132748861999d/examples/windows/Remove-StarryServices.ps1)
 
 只在提升权限的 PowerShell 中运行安装脚本，并先检查二进制路径、数据目录、服务账户、
 ACL 与防火墙。删除脚本只移除服务定义，有意保留所有数据。
@@ -145,7 +146,7 @@ Windows 上由操作员修改配置后请重启服务。旧文本管理协议已
 安装方式不会改变后端端口和路径：
 
 - HBBS `/ws/id` 后端：`21118/TCP`
-- 发布物中未经修改的 HBBR `/ws/relay` 后端：`21119/TCP`
+- 发布物中保留上游中继数据路径的 HBBR `/ws/relay` 后端：`21119/TCP`
 - 可选社区 API：其独立配置的 HTTP 端口
 
 参见[反向代理与 TLS](https://github.com/q1ngyang/rustdesk-server-starry/wiki/ZH-CN-Reverse-Proxy-and-TLS)，
